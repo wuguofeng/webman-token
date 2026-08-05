@@ -1,0 +1,24 @@
+{
+    "name": "satoken/satoken-monorepo",
+    "description": "Sa-Token PHP - 轻量级 PHP 权限认证框架（Java Sa-Token 1:1 复刻）Monorepo",
+    "type": "project",
+    "license": "Apache-2.0",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "repositories": [
+        { "type": "path", "url": "packages/satoken", "options": { "symlink": true } },
+        { "type": "path", "url": "packages/satoken-webman", "options": { "symlink": true } }
+    ],
+    "autoload-dev": {
+        "psr-4": { "SaToken\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
