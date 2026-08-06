@@ -11,7 +11,7 @@
 | v0.1.0 | 项目骨架 + 核心基础层（异常/工具/配置/上下文/DAO） | ✅ 完成 |
 | v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | ✅ 完成 |
 | v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ✅ 完成 |
-| v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ⬜ |
+| v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ✅ 完成 |
 | v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | 🔄 事件/临时Token/Same-Token 已完成 |
 | v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | ⬜ |
 | v1.1.0 | 可选模块：SSO 单点登录 | ⬜ |
@@ -47,9 +47,9 @@
 - [x] 多账号体系（StpUtilAdmin 等派生门面 + SaManager::getStpLogic）
 
 ### M4 — 路由与注解鉴权（对应 v0.4.0）
-- [ ] `SaToken\Router\SaRouter` + `SaRouterStaff` + `SaHttpMethod`（ant 风格匹配、Restful）
-- [ ] `SaToken\Annotation\*` PHP Attributes（SaCheckLogin / SaCheckPermission / SaCheckRole / SaCheckSafe / SaCheckDisable / SaCheckOr / SaIgnore / SaMode）
-- [ ] `SaToken\Annotation\Handler\*` 处理器
+- [x] `SaToken\Router\SaRouter` + `SaRouterStaff` + `SaHttpMethod`（ant 风格匹配、Restful）
+- [x] `SaToken\Annotation\*` PHP Attributes（SaCheckLogin / SaCheckPermission / SaCheckRole / SaCheckSafe / SaCheckDisable / SaCheckOr / SaIgnore / SaMode）
+- [x] `SaToken\Annotation\Handler\*` 处理器
 - [x] `SaToken\Strategy\SaStrategy`（函数式扩展点）
 
 ### M5 — 事件、策略与 webman starter（对应 v0.5.0）

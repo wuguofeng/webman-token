@@ -16,7 +16,7 @@ class BackResultException extends SaTokenException
 
     public function __construct(mixed $result)
     {
-        parent::__construct((string)$result, -1);
+        parent::__construct('back result', -1);
         $this->result = $result;
     }
 }
