@@ -13,10 +13,22 @@ use SaToken\Stp\Parameter\SaTokenInfo;
 /**
  * Sa-Token 权限认证工具类
  *
+ * <p>
+ *     默认面向 [ login ] 账号体系，多账号体系下可派生子类，
+ *     并指定不同 TYPE 与 $stpLogic，例如：
+ * </p>
+ * <pre>
+ *     class StpUserUtil extends StpUtil {
+ *         public const string TYPE = 'user';
+ *         public static StpLogic $stpLogic;
+ *     }
+ *     StpUserUtil::$stpLogic = new StpLogic(StpUserUtil::TYPE);
+ * </pre>
+ *
  * @author click33
  * @since 1.0.0
  */
-final class StpUtil
+class StpUtil
 {
     private function __construct()
     {
