@@ -410,6 +410,14 @@ final class SaFoxUtil
     }
 
     /**
+     * 将指定字符串按照逗号分隔符转化为字符串数组
+     */
+    public static function convertStringToArray(?string $str): array
+    {
+        return self::convertStringToList((string)$str);
+    }
+
+    /**
      * 将指定集合按照逗号连接成一个字符串
      */
     public static function convertListToString(?array $list): string
