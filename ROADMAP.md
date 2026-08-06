@@ -65,7 +65,8 @@
 - [x] PHPUnit 单元测试（core 全覆盖）
 - [x] 集成到 `/Users/wuguofeng/Workspace/ai/webman-demo`：config/plugin、StpInterface 对接 Laravel ORM、示例接口
 - [x] 文档：安装、快速开始、API 对照表、多账号、Redis、注解鉴权、中间件
-- [ ] 发布到 Packagist 检查清单
+- [x] 发布前检查清单（composer validate / 依赖声明 / branch-alias / LICENSE / CHANGELOG），见 [docs/release.md](docs/release.md)
+- [ ] 实际拆分仓库 + Packagist 注册 + 打 tag（见 [docs/release.md](docs/release.md)）
 
 ### M7 — 后续可选模块
 - [ ] SSO 单点登录（同域 / 跨域 / 跨 Redis，参数防丢）

@@ -6,7 +6,8 @@
     "keywords": ["auth", "webman", "sa-token", "middleware", "permission"],
     "require": {
         "php": ">=8.1",
-        "satoken/satoken": "*",
+        "satoken/satoken": "^1.0",
+        "webman/redis": "^1.0 || ^2.0",
         "workerman/webman-framework": "^1.5 || ^2.0"
     },
     "autoload": {
@@ -16,6 +17,11 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
     },
     "support": {
         "issues": "https://github.com/wuguofeng/sa-token-php/issues"

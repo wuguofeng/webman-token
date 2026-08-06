@@ -82,6 +82,7 @@ public function insert() {}
 - [中间件与路由拦截](docs/middleware.md)
 - [Redis 持久层](docs/redis-dao.md)
 - [多账号体系](docs/multi-account.md)
+- [Packagist 发布检查清单](docs/release.md)
 
 ## License
 
