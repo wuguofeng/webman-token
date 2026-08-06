@@ -77,7 +77,11 @@ public function insert() {}
 
 - [ROADMAP](ROADMAP.md)
 - [安装与配置](docs/install.md)
-- [API 对照表](docs/java-php-mapping.md)
+- [API 对照表（Java ↔ PHP）](docs/java-php-mapping.md)
+- [注解鉴权](docs/annotation-auth.md)
+- [中间件与路由拦截](docs/middleware.md)
+- [Redis 持久层](docs/redis-dao.md)
+- [多账号体系](docs/multi-account.md)
 
 ## License
 

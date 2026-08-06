@@ -12,8 +12,8 @@
 | v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | ✅ 完成 |
 | v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ✅ 完成 |
 | v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ✅ 完成 |
-| v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | 🔄 事件/临时Token/Same-Token 已完成 |
-| v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | ⬜ |
+| v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | ✅ 完成 |
+| v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | 🔄 集成验证与文档已完成，待发布检查 |
 | v1.1.0 | 可选模块：SSO 单点登录 | ⬜ |
 | v1.2.0 | 可选模块：OAuth2.0 | ⬜ |
 | v1.3.0 | 可选模块：JWT 集成、参数签名、API Key、临时 Token | ⬜ |
@@ -54,16 +54,17 @@
 
 ### M5 — 事件、策略与 webman starter（对应 v0.5.0）
 - [x] `SaToken\Listener\SaTokenListener` + `SaTokenEventCenter`
-- [x] `SaToken\Temp\SaTempTemplate`（临时 Token，`SaTempUtil` 待补）
+- [x] `SaToken\Temp\SaTempTemplate` + `SaTempUtil`（临时 Token）
 - [x] `SaToken\Same\SaSameTemplate`（同源认证）
-- [ ] `SaToken\Secure\SaSecureUtil`（MD5/SHA1/SHA256/AES）
-- [ ] webman starter：`SaTokenContextForWebman`、中间件（上下文/拦截/注解/CORS）
-- [ ] webman Redis DAO（`SaTokenDaoForRedis`，基于 `webman/redis`）
+- [x] `SaToken\Secure\SaSecureUtil`（MD5/SHA1/SHA256/SHA384/SHA512/AES，AES 密钥由 md5($key, true) 派生）
+- [x] webman starter：`SaTokenContextForWebman`、`SaRequestForWebman` / `SaResponseForWebman` / `SaStorageForWebman`、`SaTokenMiddleware`（上下文/路由拦截/注解鉴权/CORS）
+- [x] webman Redis DAO（`SaTokenDaoForRedis`，基于 `webman/redis`，支持连接名 / 客户端注入 / key 前缀）
+- [x] M5 测试：`tests/SecureTempModuleTest.php`、`tests/WebmanContextModuleTest.php`、`tests/RedisDaoModuleTest.php`、`tests/RedisDaoRealRedisTest.php`（真实 redis 服务可用时执行）
 
 ### M6 — 验证与发布（对应 v1.0.0）
-- [ ] PHPUnit 单元测试（core 全覆盖）
-- [ ] 集成到 `/Users/wuguofeng/Workspace/ai/webman-demo`：config/plugin、StpInterface 对接 Laravel ORM、示例接口
-- [ ] 文档：安装、快速开始、API 对照表、多账号、Redis、注解鉴权、中间件
+- [x] PHPUnit 单元测试（core 全覆盖）
+- [x] 集成到 `/Users/wuguofeng/Workspace/ai/webman-demo`：config/plugin、StpInterface 对接 Laravel ORM、示例接口
+- [x] 文档：安装、快速开始、API 对照表、多账号、Redis、注解鉴权、中间件
 - [ ] 发布到 Packagist 检查清单
 
 ### M7 — 后续可选模块
