@@ -92,6 +92,8 @@
 | 方法重载（如 `login(id)` / `login(id, device)`） | 变参 `login($id, ...$args)` + 按类型/数量分发 |
 | Spring 注解 + AOP | PHP 8 Attributes + webman 中间件反射 |
 | ThreadLocal | webman `support\Context`（协程感知） |
+| `SaSecureUtil`（MD5/SHA 家族/AES） | PHP `md5`/`hash`/`openssl`，AES 密钥由 `md5($key, true)` 派生 |
+| `BCrypt` / `SaBase64Util` | PHP 原生 `password_hash`/`password_verify`/`crypt`/`base64_encode`，API 与 Java 对齐且密文可互操作 |
 | Java 原生序列化 | 自定义 JSON + 类型标记序列化 |
 | 泛型 / 函数式接口 | 类型注解 / `Closure` |
 | Maven 多模块 | Composer 多包 Monorepo（path 仓库） |

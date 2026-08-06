@@ -120,4 +120,16 @@ class SaTerminalInfo
         $this->createTime = $createTime;
         return $this;
     }
+
+    public function __toString(): string
+    {
+        return 'SaTerminalInfo [' .
+            'index=' . $this->index .
+            ", tokenValue='" . $this->tokenValue .
+            ", deviceType='" . $this->deviceType .
+            ", deviceId='" . $this->deviceId .
+            ', extraData=' . json_encode($this->extraData, JSON_UNESCAPED_UNICODE) .
+            ', createTime=' . $this->createTime .
+            ']';
+    }
 }

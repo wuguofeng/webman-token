@@ -27,12 +27,14 @@ class SaResult implements \JsonSerializable
 
     private array $dataMap = [];
 
-    public function __construct(int $code = 0, ?string $msg = null, mixed $data = null, ?array $map = null)
+    public function __construct(?int $code = null, ?string $msg = null, mixed $data = null, ?array $map = null)
     {
         if ($map !== null) {
             $this->setMap($map);
         } else {
-            $this->setCode($code);
+            if ($code !== null) {
+                $this->setCode($code);
+            }
             $this->setMsg($msg);
             $this->setData($data);
         }
@@ -78,6 +80,22 @@ class SaResult implements \JsonSerializable
     {
         $this->dataMap[$key] = $data;
         return $this;
+    }
+
+    /**
+     * 读取一个值 自定义key
+     */
+    public function get(string $key): mixed
+    {
+        return $this->dataMap[$key] ?? null;
+    }
+
+    /**
+     * 读取一个值 自定义key，key 不存在时返回默认值
+     */
+    public function getOrDefault(string $key, mixed $default): mixed
+    {
+        return array_key_exists($key, $this->dataMap) ? $this->dataMap[$key] : $default;
     }
 
     /**
@@ -171,11 +189,6 @@ class SaResult implements \JsonSerializable
     public static function notPermission(): static
     {
         return new static(self::CODE_NOT_PERMISSION, 'not permission', null);
-    }
-
-    public static function get(int $code, ?string $msg, mixed $data): static
-    {
-        return new static($code, $msg, $data);
     }
 
     public static function empty(): static

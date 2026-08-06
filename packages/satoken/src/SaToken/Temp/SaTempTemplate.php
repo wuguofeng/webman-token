@@ -165,6 +165,11 @@ class SaTempTemplate
         }
     }
 
+    public function getJwtSecretKey(): ?string
+    {
+        return SaManager::getConfig()->getJwtSecretKey();
+    }
+
     // ------------------- 索引操作 -------------------
 
     /**

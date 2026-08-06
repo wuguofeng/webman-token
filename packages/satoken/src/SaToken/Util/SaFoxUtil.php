@@ -154,7 +154,7 @@ final class SaFoxUtil
      * @param int $size 获取条数
      * @param bool $sortType 排序类型（true=正序，false=反序）
      */
-    public static function searchList(array $dataList, string $prefix, string $keyword, int $start, int $size, bool $sortType): array
+    public static function searchList(array $dataList, ?string $prefix, ?string $keyword, int $start, int $size, bool $sortType): array
     {
         if ($prefix === null) {
             $prefix = '';
@@ -274,8 +274,8 @@ final class SaFoxUtil
             'long' => (int)$obj2,
             'float' => (float)$obj2,
             'double' => (float)$obj2,
-            'bool' => (bool)$obj2,
-            'boolean' => (bool)$obj2,
+            // 与 Java 版 Boolean.valueOf(obj2) 保持一致：仅当字符串等于 "true"（忽略大小写）时为 true
+            'bool', 'boolean' => strtolower($obj2) === 'true',
             default => $obj,
         };
         return $obj3;
@@ -284,7 +284,7 @@ final class SaFoxUtil
     /**
      * 在 url 上拼接上 kv 参数并返回
      */
-    public static function joinParam(string $url, string $paramStr): string
+    public static function joinParam(?string $url, ?string $paramStr): ?string
     {
         // 如果参数为空, 直接返回
         if (self::isEmpty($paramStr)) {
@@ -316,12 +316,55 @@ final class SaFoxUtil
     /**
      * 在 url 上拼接上 kv 参数并返回
      */
-    public static function joinParamKv(string $url, string $key, mixed $value): string
+    public static function joinParamKv(?string $url, ?string $key, mixed $value): ?string
     {
         if (self::isEmpty($url) || self::isEmpty($key)) {
             return $url;
         }
-        return self::joinParam($url, $key . '=' . $value);
+        return self::joinParam($url, $key . '=' . ($value ?? 'null'));
+    }
+
+    /**
+     * 在 url 上拼接锚参数（# 分隔）并返回
+     */
+    public static function joinSharpParam(?string $url, ?string $paramStr): ?string
+    {
+        // 如果参数为空, 直接返回
+        if (self::isEmpty($paramStr)) {
+            return $url;
+        }
+        if ($url === null) {
+            $url = '';
+        }
+        $index = strrpos($url, '#');
+        // # 不存在
+        if ($index === false) {
+            return $url . '#' . $paramStr;
+        }
+        // # 是最后一位
+        if ($index === strlen($url) - 1) {
+            return $url . $paramStr;
+        }
+        // # 是其中一位
+        if ($index < strlen($url) - 1) {
+            $separatorChar = '&';
+            if (substr($url, -1) !== $separatorChar && !str_starts_with($paramStr, $separatorChar)) {
+                return $url . $separatorChar . $paramStr;
+            }
+            return $url . $paramStr;
+        }
+        return $url;
+    }
+
+    /**
+     * 在 url 上拼接锚参数（# 分隔）并返回
+     */
+    public static function joinSharpParamKv(?string $url, ?string $key, mixed $value): ?string
+    {
+        if (self::isEmpty($url) || self::isEmpty($key)) {
+            return $url;
+        }
+        return self::joinSharpParam($url, $key . '=' . ($value ?? 'null'));
     }
 
     /**
@@ -359,12 +402,13 @@ final class SaFoxUtil
     /**
      * 使用正则表达式判断一个字符串是否为 URL
      */
-    public static function isUrl(string $str): bool
+    public static function isUrl(?string $str): bool
     {
         if (self::isEmpty($str)) {
             return false;
         }
-        return (bool)preg_match('/' . self::URL_REGEX . '/i', strtolower($str));
+        $pattern = str_replace('/', '\/', self::URL_REGEX);
+        return (bool)preg_match('/\A' . $pattern . '\z/i', strtolower($str));
     }
 
     /**
@@ -394,7 +438,7 @@ final class SaFoxUtil
     /**
      * 将指定字符串按照逗号分隔符转化为字符串集合
      */
-    public static function convertStringToList(string $str): array
+    public static function convertStringToList(?string $str): array
     {
         $list = [];
         if (self::isEmpty($str)) {

@@ -334,4 +334,31 @@ class SaLoginParameter
         $this->replacedLoginExitMode = $replacedLoginExitMode;
         return $this;
     }
+
+    public function __toString(): string
+    {
+        $asString = fn($value) => $value instanceof \UnitEnum || $value instanceof \JsonSerializable || is_object($value)
+            ? (string)json_encode($value, JSON_UNESCAPED_UNICODE)
+            : $value;
+        return 'SaLoginParameter [' .
+            'deviceType=' . $this->deviceType .
+            ', deviceId=' . $this->deviceId .
+            ', replacedRange=' . $asString($this->replacedRange) .
+            ', replacedLoginExitMode=' . $asString($this->replacedLoginExitMode) .
+            ', overflowLogoutMode=' . $asString($this->overflowLogoutMode) .
+            ', isLastingCookie=' . var_export($this->isLastingCookie, true) .
+            ', timeout=' . $this->timeout .
+            ', activeTimeout=' . $this->activeTimeout .
+            ', isConcurrent=' . var_export($this->isConcurrent, true) .
+            ', isShare=' . var_export($this->isShare, true) .
+            ', maxLoginCount=' . $this->maxLoginCount .
+            ', maxTryTimes=' . $this->maxTryTimes .
+            ', extraData=' . json_encode($this->extraData, JSON_UNESCAPED_UNICODE) .
+            ', token=' . $this->token .
+            ', isWriteHeader=' . var_export($this->isWriteHeader, true) .
+            ', terminalExtraData=' . json_encode($this->terminalExtraData, JSON_UNESCAPED_UNICODE) .
+            ', rightNowCreateTokenSession=' . var_export($this->rightNowCreateTokenSession, true) .
+            ', cookie=' . $asString($this->cookie) .
+            ']';
+    }
 }
