@@ -8,11 +8,11 @@
 
 | 版本 | 里程碑 | 状态 |
 |---|---|---|
-| v0.1.0 | 项目骨架 + 核心基础层（异常/工具/配置/上下文/DAO） | ⬜ |
-| v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | ⬜ |
+| v0.1.0 | 项目骨架 + 核心基础层（异常/工具/配置/上下文/DAO） | ✅ 完成 |
+| v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | 🔄 会话模型已完成，StpLogic/StpUtil 进行中 |
 | v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ⬜ |
 | v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ⬜ |
-| v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | ⬜ |
+| v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | 🔄 事件/临时Token/Same-Token 已完成 |
 | v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | ⬜ |
 | v1.1.0 | 可选模块：SSO 单点登录 | ⬜ |
 | v1.2.0 | 可选模块：OAuth2.0 | ⬜ |
@@ -22,20 +22,20 @@
 
 ### M1 — 基础层（对应 v0.1.0）
 - [x] Monorepo 结构、composer 包、LICENSE (Apache-2.0)、README、ROADMAP
-- [ ] `SaToken\Exception\*` 全套异常（NotLogin / NotPermission / NotRole / NotSafe / Disable / SaToken 等）
-- [ ] `SaToken\Util\SaFoxUtil`、`SaHexUtil`、`SaTokenConsts`、`SaResult`、`SaErrorCode`
-- [ ] `SaToken\Config\SaTokenConfig`、`SaCookieConfig`
-- [ ] `SaToken\Context\SaTokenContext` 接口 + `SaRequest/SaResponse/SaStorage` + `SaHolder`
-- [ ] `SaToken\Dao\SaTokenDao` 接口 + `SaTokenDaoDefaultImpl`（内存）
-- [ ] `SaToken\Log\SaLog` + `SaLogForConsole`
-- [ ] `SaToken\Json\SaJsonTemplate` + 默认实现
-- [ ] `SaToken\Serializer\SaSerializerTemplate` + JSON/JDK 风格实现
+- [x] `SaToken\Exception\*` 全套异常（NotLogin / NotPermission / NotRole / NotSafe / Disable / SaToken 等）
+- [x] `SaToken\Util\SaFoxUtil`、`SaHexUtil`、`SaTokenConsts`、`SaResult`、`SaErrorCode`、`SaBase32Util`
+- [x] `SaToken\Config\SaTokenConfig`、`SaCookieConfig`、`SaTokenConfigFactory`
+- [x] `SaToken\Context\SaTokenContext` 接口 + `SaRequest/SaResponse/SaStorage` + `SaHolder` + Mock 实现
+- [x] `SaToken\Dao\SaTokenDao` 接口 + `SaTokenDaoDefaultImpl`（内存）
+- [x] `SaToken\Log\SaLog` + `SaLogForConsole`
+- [x] `SaToken\Json\SaJsonTemplate` + 默认实现
+- [x] `SaToken\Serializer\SaSerializerTemplate` + JSON（含类型标记扩展）/JDK 风格实现
 
 ### M2 — 会话与核心逻辑（对应 v0.2.0）
-- [ ] `SaToken\Session\SaSession`、`SaTerminalInfo`、`SaSessionCustomUtil`
-- [ ] `SaToken\Stp\StpInterface` + `StpInterfaceDefaultImpl`（权限数据源）
-- [ ] `SaToken\Stp\SaLoginParameter`、`SaLogoutParameter`、`SaTokenInfo`
-- [ ] `SaToken\SaManager`（全局组件注册中心）
+- [x] `SaToken\Session\SaSession`、`SaTerminalInfo`、`SaSessionCustomUtil`、`SaTtlMethods`、`SaRawSessionUtil`、`SaRawSessionDelegator`
+- [x] `SaToken\Stp\StpInterface` + `StpInterfaceDefaultImpl`（权限数据源）+ `SaDisableWrapperInfo`
+- [x] `SaToken\Stp\SaLoginParameter`（`SaLogoutParameter`、`SaTokenInfo` 待补）
+- [x] `SaToken\SaManager`（全局组件注册中心）
 - [ ] `SaToken\StpLogic`（核心逻辑，~170 个 API 等价实现）
 - [ ] `SaToken\StpUtil`（静态门面，1:1 对齐 Java API）
 
@@ -50,12 +50,12 @@
 - [ ] `SaToken\Router\SaRouter` + `SaRouterStaff` + `SaHttpMethod`（ant 风格匹配、Restful）
 - [ ] `SaToken\Annotation\*` PHP Attributes（SaCheckLogin / SaCheckPermission / SaCheckRole / SaCheckSafe / SaCheckDisable / SaCheckOr / SaIgnore / SaMode）
 - [ ] `SaToken\Annotation\Handler\*` 处理器
-- [ ] `SaToken\Strategy\SaStrategy`（函数式扩展点）
+- [x] `SaToken\Strategy\SaStrategy`（函数式扩展点）
 
 ### M5 — 事件、策略与 webman starter（对应 v0.5.0）
-- [ ] `SaToken\Listener\SaTokenListener` + `SaTokenListenerForSimple` + `SaTokenEventCenter`
-- [ ] `SaToken\Temp\SaTempUtil`、`SaTempTemplate`（临时 Token）
-- [ ] `SaToken\Same\SaSameTemplate`（同源认证）
+- [x] `SaToken\Listener\SaTokenListener` + `SaTokenEventCenter`
+- [x] `SaToken\Temp\SaTempTemplate`（临时 Token，`SaTempUtil` 待补）
+- [x] `SaToken\Same\SaSameTemplate`（同源认证）
 - [ ] `SaToken\Secure\SaSecureUtil`（MD5/SHA1/SHA256/AES）
 - [ ] webman starter：`SaTokenContextForWebman`、中间件（上下文/拦截/注解/CORS）
 - [ ] webman Redis DAO（`SaTokenDaoForRedis`，基于 `webman/redis`）

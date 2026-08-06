@@ -6,3 +6,4 @@ composer.lock
 /runtime/
 /tests/report/
 .phpunit.result.cache
+.phpunit.cache/
