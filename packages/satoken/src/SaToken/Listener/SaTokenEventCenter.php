@@ -180,7 +180,7 @@ class SaTokenEventCenter
         }
     }
 
-    public static function doRegisterComponent(string $compName, object $compObj): void
+    public static function doRegisterComponent(string $compName, ?object $compObj): void
     {
         foreach (static::$listenerList as $listener) {
             if (method_exists($listener, 'doRegisterComponent')) {
