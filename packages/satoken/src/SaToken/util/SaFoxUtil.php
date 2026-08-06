@@ -76,6 +76,16 @@ final class SaFoxUtil
     }
 
     /**
+     * 判断指定值是否为简单类型（对应 Java 的 isBasicType：String、int、long、double、boolean 等基础类型）
+     *
+     * <p> 复杂类型（数组、对象等）返回 false </p>
+     */
+    public static function isBasicType(mixed $obj): bool
+    {
+        return $obj === null || is_scalar($obj);
+    }
+
+    /**
      * 指定数组是否为 null 或者空数组
      */
     public static function isEmptyArray(?array $array): bool

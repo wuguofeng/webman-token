@@ -121,6 +121,21 @@ class SaTokenConfig
      */
     public bool $rightNowCreateTokenSession = false;
 
+    /**
+     * 注销登录时，默认的注销范围（TOKEN=仅注销当前 token，ACCOUNT=注销整个账号）
+     */
+    public \SaToken\Stp\Enums\SaLogoutRange $logoutRange = \SaToken\Stp\Enums\SaLogoutRange::TOKEN;
+
+    /**
+     * 注销时，是否保留冻结相关记录
+     */
+    public bool $isLogoutKeepFreezeOps = false;
+
+    /**
+     * 注销时，是否保留 Token-Session
+     */
+    public bool $isLogoutKeepTokenSession = false;
+
     // ----------------------- token 相关
 
     /**
@@ -472,6 +487,39 @@ class SaTokenConfig
     public function setRightNowCreateTokenSession(bool $rightNowCreateTokenSession): static
     {
         $this->rightNowCreateTokenSession = $rightNowCreateTokenSession;
+        return $this;
+    }
+
+    public function getLogoutRange(): \SaToken\Stp\Enums\SaLogoutRange
+    {
+        return $this->logoutRange;
+    }
+
+    public function setLogoutRange(\SaToken\Stp\Enums\SaLogoutRange $logoutRange): static
+    {
+        $this->logoutRange = $logoutRange;
+        return $this;
+    }
+
+    public function getIsLogoutKeepFreezeOps(): bool
+    {
+        return $this->isLogoutKeepFreezeOps;
+    }
+
+    public function setIsLogoutKeepFreezeOps(bool $isLogoutKeepFreezeOps): static
+    {
+        $this->isLogoutKeepFreezeOps = $isLogoutKeepFreezeOps;
+        return $this;
+    }
+
+    public function getIsLogoutKeepTokenSession(): bool
+    {
+        return $this->isLogoutKeepTokenSession;
+    }
+
+    public function setIsLogoutKeepTokenSession(bool $isLogoutKeepTokenSession): static
+    {
+        $this->isLogoutKeepTokenSession = $isLogoutKeepTokenSession;
         return $this;
     }
 

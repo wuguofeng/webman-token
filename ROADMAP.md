@@ -9,7 +9,7 @@
 | 版本 | 里程碑 | 状态 |
 |---|---|---|
 | v0.1.0 | 项目骨架 + 核心基础层（异常/工具/配置/上下文/DAO） | ✅ 完成 |
-| v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | 🔄 会话模型已完成，StpLogic/StpUtil 进行中 |
+| v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | ✅ 完成 |
 | v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ⬜ |
 | v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ⬜ |
 | v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | 🔄 事件/临时Token/Same-Token 已完成 |
@@ -34,10 +34,10 @@
 ### M2 — 会话与核心逻辑（对应 v0.2.0）
 - [x] `SaToken\Session\SaSession`、`SaTerminalInfo`、`SaSessionCustomUtil`、`SaTtlMethods`、`SaRawSessionUtil`、`SaRawSessionDelegator`
 - [x] `SaToken\Stp\StpInterface` + `StpInterfaceDefaultImpl`（权限数据源）+ `SaDisableWrapperInfo`
-- [x] `SaToken\Stp\SaLoginParameter`（`SaLogoutParameter`、`SaTokenInfo` 待补）
+- [x] `SaToken\Stp\SaLoginParameter`、`SaLogoutParameter`、`SaTokenInfo`
 - [x] `SaToken\SaManager`（全局组件注册中心）
-- [ ] `SaToken\StpLogic`（核心逻辑，~170 个 API 等价实现）
-- [ ] `SaToken\StpUtil`（静态门面，1:1 对齐 Java API）
+- [x] `SaToken\Stp\StpLogic`（核心逻辑，登录/注销/踢人/顶人/会话/续期/角色/权限/封禁/二级认证/身份切换）
+- [x] `SaToken\Stp\StpUtil`（静态门面，1:1 对齐 Java API）
 
 ### M3 — 权限认证（对应 v0.3.0）
 - [ ] 角色/权限校验（hasRole / checkRole / hasPermission / checkPermission / And / Or）
