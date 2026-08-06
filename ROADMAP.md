@@ -10,7 +10,7 @@
 |---|---|---|
 | v0.1.0 | 项目骨架 + 核心基础层（异常/工具/配置/上下文/DAO） | ✅ 完成 |
 | v0.2.0 | 会话模型 + 核心逻辑（登录/注销/踢人/Token/会话/续期） | ✅ 完成 |
-| v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ⬜ |
+| v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ✅ 完成 |
 | v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ⬜ |
 | v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | 🔄 事件/临时Token/Same-Token 已完成 |
 | v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | ⬜ |
@@ -40,11 +40,11 @@
 - [x] `SaToken\Stp\StpUtil`（静态门面，1:1 对齐 Java API）
 
 ### M3 — 权限认证（对应 v0.3.0）
-- [ ] 角色/权限校验（hasRole / checkRole / hasPermission / checkPermission / And / Or）
-- [ ] 封禁（disable / checkDisable / disableLevel / 服务维度）
-- [ ] 二级认证（openSafe / checkSafe / closeSafe / 服务维度）
-- [ ] 身份切换（switchTo / endSwitch / isSwitch）
-- [ ] 多账号体系（StpUtilAdmin 等派生门面 + SaManager::getStpLogic）
+- [x] 角色/权限校验（hasRole / checkRole / hasPermission / checkPermission / And / Or）
+- [x] 封禁（disable / checkDisable / disableLevel / 服务维度）
+- [x] 二级认证（openSafe / checkSafe / closeSafe / 服务维度）
+- [x] 身份切换（switchTo / endSwitch / isSwitch）
+- [x] 多账号体系（StpUtilAdmin 等派生门面 + SaManager::getStpLogic）
 
 ### M4 — 路由与注解鉴权（对应 v0.4.0）
 - [ ] `SaToken\Router\SaRouter` + `SaRouterStaff` + `SaHttpMethod`（ant 风格匹配、Restful）
