@@ -7,6 +7,20 @@
 
 ## [Unreleased]
 
+### Added
+
+- API Key 授权模块（对应 Java `sa-token-apikey`，随核心包提供，无额外依赖）：
+  - `SaToken\ApiKey\*`：`SaApiKeyUtil`（静态门面）、`SaApiKeyTemplate`（支持命名空间多实例）、`SaApiKeyManager`、`ApiKeyModel`、`SaApiKeyConfig`（prefix `AK-` / 30 天有效期 / 索引开关）
+  - 秘钥生命周期：创建（`SaStrategy::generateUniqueToken` 防碰撞）、保存（过期自动删除）、校验（无效 12301 / 过期 12302 / 禁用 12303）、删除、按用户删除
+  - Scope 授权：AND / OR 双模式（`checkApiKeyScope` / `checkApiKeyScopeOr` / `hasApiKeyScope`）、归属校验（12312）
+  - 索引维护：`getApiKeyList` / `deleteApiKeyByLoginId`，`isRecordIndex` 可关闭
+  - 请求读取：参数 → 请求头 `apikey` → `Authorization`（剥 `Basic ` 前缀）三级解析
+  - 自定义数据加载器：继承 `SaApiKeyDataLoader` 从数据库加载，缓存回源自动处理
+  - 注解鉴权：`#[SaCheckApiKey(scope, mode)]` + `SaApiKeyManager::install()` 注册，可入 `#[SaCheckOr]`
+  - 文档：新增 `docs/api-key.md`
+
+### Changed
+
 - 文档：新增 `docs/release.md` 发布检查清单
 - 依赖：`satoken/webman` 声明 `webman/redis` 依赖（Redis DAO 默认客户端需要）
 - 依赖：`satoken/webman` 将 `satoken/satoken` 约束收紧为 `^1.0`

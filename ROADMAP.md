@@ -16,7 +16,7 @@
 | v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | 🔄 集成验证与文档已完成，待发布检查 |
 | v1.1.0 | 可选模块：SSO 单点登录 | ⬜ |
 | v1.2.0 | 可选模块：OAuth2.0 | ⬜ |
-| v1.3.0 | 可选模块：JWT 集成、参数签名、API Key、临时 Token | ⬜ |
+| v1.3.0 | 可选模块：JWT 集成、参数签名、API Key、临时 Token | 🔄 API Key 已提前完成（v1.0.0 起随核心包提供） |
 
 ## 实施里程碑
 
@@ -73,7 +73,7 @@
 - [ ] OAuth2.0（授权码 / 隐藏式 / 密码 / 客户端凭证）
 - [ ] JWT 集成（无状态 / 有状态 / 混合）
 - [ ] API 参数签名（防篡改 / 防重放）
-- [ ] API Key 授权
+- [x] API Key 授权（`SaApiKeyUtil` / `SaCheckApiKey` 注解 / Scope / 索引 / 自定义加载器，见 [docs/api-key.md](docs/api-key.md)）
 - [ ] Http Basic / Digest 认证
 - [ ] TOTP 动态口令
 

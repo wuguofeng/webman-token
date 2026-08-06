@@ -16,6 +16,7 @@
 - **身份切换** — 临时切换为其它账号操作
 - **多账号体系** — User/Admin 多套账号独立鉴权
 - **全局侦听器** — 登录/注销/踢人等关键操作 AOP 钩子
+- **API Key 授权** — 开放接口秘钥签发 / Scope 授权 / 索引管理 / `#[SaCheckApiKey]` 注解
 - **框架无关** — 核心零依赖，适配任意 PHP 框架
 
 ## 架构
@@ -83,6 +84,7 @@ public function insert() {}
 - [Redis 持久层](docs/redis-dao.md)
 - [多账号体系](docs/multi-account.md)
 - [Packagist 发布检查清单](docs/release.md)
+- [API Key 秘钥授权](docs/api-key.md)
 
 ## License
 
