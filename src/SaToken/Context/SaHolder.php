@@ -2,6 +2,7 @@
 
 namespace SaToken\Context;
 
+use SaToken\Application\SaApplication;
 use SaToken\Context\Model\SaRequest;
 use SaToken\Context\Model\SaResponse;
 use SaToken\Context\Model\SaStorage;
@@ -39,5 +40,10 @@ final class SaHolder
     public static function getStorage(): SaStorage
     {
         return SaManager::getSaTokenContext()->getStorage();
+    }
+
+    public static function getApplication(): SaApplication
+    {
+        return SaApplication::getDefaultInstance();
     }
 }

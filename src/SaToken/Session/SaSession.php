@@ -332,9 +332,9 @@ class SaSession implements SaSetValueInterface
 
     // ----------------------- 存取值 -----------------------
 
-    public function get(string $key): mixed
+    public function get(string $key, mixed $default = null): mixed
     {
-        return $this->dataMap[$key] ?? null;
+        return array_key_exists($key, $this->dataMap) ? $this->dataMap[$key] : $default;
     }
 
     public function set(string $key, mixed $value): mixed
