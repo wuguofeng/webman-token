@@ -26,7 +26,7 @@
 - 依赖：`satoken/webman` 将 `satoken/satoken` 约束收紧为 `^1.0`
 - 依赖：核心包与集成包补充 branch-alias（`dev-main` → `1.0.x-dev`），开发期即可用 `^1.0` 解析
 
-## [1.0.0] - 待发布
+## [1.0.0] - 2026-08-06
 
 ### Added
 

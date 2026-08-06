@@ -13,7 +13,7 @@
 | v0.3.0 | 权限认证（角色/权限/封禁/二级认证/身份切换/多账号） | ✅ 完成 |
 | v0.4.0 | 路由鉴权 SaRouter + 注解鉴权 (PHP Attributes) | ✅ 完成 |
 | v0.5.0 | 事件监听 + 策略扩展 + Redis DAO + webman starter | ✅ 完成 |
-| v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | 🔄 集成验证与文档已完成，待发布检查 |
+| v1.0.0 | 全量核心 API 对齐 + webman-demo 集成验证 + 文档 | ✅ 已发布（拆分仓库 `wuguofeng/satoken`、`wuguofeng/satoken-webman` + v1.0.0 tag） |
 | v1.1.0 | 可选模块：SSO 单点登录 | ⬜ |
 | v1.2.0 | 可选模块：OAuth2.0 | ⬜ |
 | v1.3.0 | 可选模块：JWT 集成、参数签名、API Key、临时 Token | 🔄 API Key 已提前完成（v1.0.0 起随核心包提供） |
@@ -66,7 +66,8 @@
 - [x] 集成到 `/Users/wuguofeng/Workspace/ai/webman-demo`：config/plugin、StpInterface 对接 Laravel ORM、示例接口
 - [x] 文档：安装、快速开始、API 对照表、多账号、Redis、注解鉴权、中间件
 - [x] 发布前检查清单（composer validate / 依赖声明 / branch-alias / LICENSE / CHANGELOG），见 [docs/release.md](docs/release.md)
-- [ ] 实际拆分仓库 + Packagist 注册 + 打 tag（见 [docs/release.md](docs/release.md)）
+- [x] 拆分仓库（`wuguofeng/satoken`、`wuguofeng/satoken-webman`）+ 打 v1.0.0 tag（见 [docs/release.md](docs/release.md)）
+- [ ] Packagist 注册（需人工在 packagist.org 完成，见 [docs/release.md](docs/release.md)）
 
 ### M7 — 后续可选模块
 - [ ] SSO 单点登录（同域 / 跨域 / 跨 Redis，参数防丢）

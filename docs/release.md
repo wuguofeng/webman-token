@@ -12,7 +12,7 @@
 - [x] 两包均声明 branch-alias：`dev-main` → `1.0.x-dev`（开发期用 `^1.0` 即可解析）
 - [x] `LICENSE`（Apache-2.0 全文）位于仓库根
 - [x] `CHANGELOG.md` 存在
-- [x] PHPUnit：154 tests / 405 assertions 通过
+- [x] PHPUnit：237 tests / 861 assertions 通过（行覆盖 57.09%）
 - [x] 在 webman-demo 中实测集成通过
 
 ## 1. 拆分独立仓库（subtree split）
@@ -34,6 +34,13 @@ git push -f <github:satoken/webman> split-webman:main
 ```bash
 git branch -D split-satoken split-webman
 ```
+
+### 已执行（2026-08-06）
+
+- [x] 核心包拆分并推送至 `https://github.com/wuguofeng/satoken`（main 含 README/LICENSE，分支-alias 生效）
+- [x] webman 包拆分并推送至 `https://github.com/wuguofeng/satoken-webman`
+- [x] 两个仓库均已打 `v1.0.0` tag
+- [ ] Packagist 注册（见第 3 节，需人工在 packagist.org 完成）
 
 ## 2. 打 tag
 
